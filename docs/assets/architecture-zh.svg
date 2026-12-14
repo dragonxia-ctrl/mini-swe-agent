@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="642" viewBox="0 0 1080 642" role="img" aria-labelledby="title desc">
+  <title id="title">mini-SWE-agent 的组件与数据流</title>
+  <desc id="desc">运行脚本读取配置并组装三个组件。Agent 将历史发给 Model，取得动作并交给 Environment 执行。Model 将结果格式化后，Agent 追加消息，保存轨迹。基准脚本另行收集提交物。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#48637a"/>
+    </marker>
+    <style>
+      text {font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #172f45}
+      .heading {font-size: 25px; font-weight: 700}
+      .body {font-size: 19px}
+      .label {font-size: 17px; fill: #435d73}
+      .white {fill: #fff}
+      .line {fill: none; stroke: #48637a; stroke-width: 2; marker-end: url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1080" height="642" rx="16" fill="#f6f9fc"/>
+  <g stroke="#b9cad9" fill="#fff">
+    <rect x="28" y="24" width="252" height="104" rx="12"/>
+    <rect x="360" y="24" width="360" height="104" rx="12"/>
+    <rect x="800" y="24" width="252" height="104" rx="12"/>
+  </g>
+  <text class="heading" x="154" y="67">输入</text>
+  <text class="body" x="154" y="100">用户任务 / 数据集实例</text>
+  <text class="heading" x="540" y="67">运行脚本 · run</text>
+  <text class="body" x="540" y="100">选择实现，创建并注入依赖</text>
+  <text class="heading" x="926" y="67">配置 · config</text>
+  <text class="body" x="926" y="100">YAML / 命令行参数</text>
+  <path class="line" d="M280 76 H356"/>
+  <path class="line" d="M800 76 H724"/>
+  <path class="line" d="M540 128 V201"/>
+  <text class="label" x="600" y="172">run()</text>
+  <rect x="28" y="206" width="252" height="226" rx="15" fill="#e1f3ee" stroke="#76b9a6"/>
+  <rect x="397" y="206" width="286" height="226" rx="15" fill="#184765"/>
+  <rect x="800" y="206" width="252" height="226" rx="15" fill="#fdf0de" stroke="#d9ae70"/>
+  <text class="heading" x="154" y="255">Model</text>
+  <text class="body" x="154" y="297">请求推理，解析动作</text>
+  <text class="body" x="154" y="329">将执行结果转为消息</text>
+  <text class="label" x="154" y="387">LiteLLM · OpenRouter</text>
+  <text class="heading white" x="540" y="255">Agent</text>
+  <text class="body white" x="540" y="297">维护历史，检查预算</text>
+  <text class="body white" x="540" y="329">调度动作，判断退出</text>
+  <text class="body white" x="540" y="387">DefaultAgent 及其子类</text>
+  <text class="heading" x="926" y="255">Environment</text>
+  <text class="body" x="926" y="297">运行命令，收集输出</text>
+  <text class="body" x="926" y="329">识别提交标记</text>
+  <text class="label" x="926" y="387">Local · Docker · 其他后端</text>
+  <path class="line" d="M397 283 H284"/>
+  <path class="line" d="M280 370 H393"/>
+  <path class="line" d="M683 283 H796"/>
+  <path class="line" d="M800 370 H687"/>
+  <text class="label" x="338" y="269">历史 / 结果</text>
+  <text class="label" x="338" y="356">动作 / 观察</text>
+  <text class="label" x="742" y="269">逐条命令</text>
+  <text class="label" x="742" y="356">结果 / 提交</text>
+  <path class="line" d="M540 432 V505"/>
+  <path class="line" d="M683 410 H741 V560 H796"/>
+  <text class="label" x="611" y="475">save()</text>
+  <text class="label" x="882" y="475">批处理脚本收集</text>
+  <g stroke="#b9cad9" fill="#fff">
+    <rect x="28" y="510" width="252" height="104" rx="12"/>
+    <rect x="360" y="510" width="360" height="104" rx="12"/>
+    <rect x="800" y="510" width="252" height="104" rx="12"/>
+  </g>
+  <path class="line" d="M360 562 H284"/>
+  <text class="heading" x="154" y="553">Inspector</text>
+  <text class="body" x="154" y="586">逐步查看运行历史</text>
+  <text class="heading" x="540" y="553">轨迹 · *.traj.json</text>
+  <text class="body" x="540" y="586">消息、配置、费用与退出状态</text>
+  <text class="heading" x="926" y="553">基准提交物</text>
+  <text class="body" x="926" y="586">补丁 / 工作区压缩包</text>
+</svg>
